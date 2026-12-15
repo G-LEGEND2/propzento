@@ -2,7 +2,6 @@ export default function About() {
   return (
     <div className="min-h-screen bg-[#050505] pt-32 pb-24 px-6 text-white">
       <div className="max-w-4xl mx-auto">
-        
         <div className="text-center mb-16">
           <span className="text-[#E5E4E2] text-xs tracking-[0.3em] uppercase mb-3 block">About Us</span>
           <h1 className="text-4xl md:text-6xl font-serif mb-4">About Propzento</h1>

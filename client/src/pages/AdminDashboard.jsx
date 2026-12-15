@@ -86,13 +86,38 @@ export default function AdminDashboard() {
   return (
     <div className="max-w-6xl mx-auto px-4 pt-32 pb-8 text-white">
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <div className="flex items-center gap-4"><h1 className="text-3xl font-bold">Admin Dashboard</h1><button onClick={() => { localStorage.removeItem("adminToken"); window.location.href = "/"; }} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm font-semibold transition">Logout</button></div>
-        <Link
-          to="/admin/new"
-          className="bg-[#E5E4E2] text-black px-4 py-2 rounded hover:bg-[#5e1c25]"
-        >
-          + New Listing
-        </Link>
+        <div className="flex items-center gap-4">
+          <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+          <button
+            onClick={() => {
+              localStorage.removeItem("adminToken");
+              window.location.href = "/";
+            }}
+            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm font-semibold transition"
+          >
+            Logout
+          </button>
+        </div>
+        <div className="flex items-center gap-3 flex-wrap">
+          <Link
+            to="/admin/viewings"
+            className="bg-[#1a1a1a] border border-[#E5E4E2] text-[#E5E4E2] px-4 py-2 rounded hover:bg-[#E5E4E2] hover:text-black transition"
+          >
+            Viewings
+          </Link>
+          <Link
+            to="/admin/career"
+            className="bg-[#1a1a1a] border border-[#E5E4E2] text-[#E5E4E2] px-4 py-2 rounded hover:bg-[#E5E4E2] hover:text-black transition"
+          >
+            Career
+          </Link>
+          <Link
+            to="/admin/new"
+            className="bg-[#E5E4E2] text-black px-4 py-2 rounded hover:bg-[#5e1c25]"
+          >
+            + New Listing
+          </Link>
+        </div>
       </div>
 
       {loading ? (

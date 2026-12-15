@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { FaBed, FaBath, FaToilet, FaPlayCircle, FaCheckCircle, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 export default function Listing() {
@@ -149,6 +149,8 @@ export default function Listing() {
                 <span className="font-bold text-sm tracking-widest uppercase">Email</span>
                 <FaEnvelope />
               </a>
+
+              <Link to={`/self-viewing/terms/${listing._id}`} className="w-full flex items-center justify-between bg-transparent border border-[#E5E4E2] text-[#E5E4E2] hover:bg-[#E5E4E2] hover:text-black px-6 py-4 rounded transition-all duration-300 mt-2"><span className="font-bold text-sm tracking-widest uppercase">Submit Self-View</span><FaCheckCircle /></Link>
 
               {listing.videoUrl && (
                 <a href={listing.videoUrl} target="_blank" rel="noreferrer" className="w-full flex items-center justify-between bg-transparent border border-gray-700 text-gray-400 hover:text-white hover:border-white px-6 py-4 rounded transition-all duration-300 mt-2">

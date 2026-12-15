@@ -36,6 +36,7 @@ export default function Header() {
           <Link to="/search" className="hover:text-[#E5E4E2] transition-colors">Properties</Link>
           <Link to="/about" className="hover:text-[#E5E4E2] transition-colors">About</Link>
           <Link to="/contact" className="hover:text-[#E5E4E2] transition-colors">Contact</Link>
+          <Link to="/career" className="hover:text-[#E5E4E2] transition-colors">Career</Link>
           {admin && !isAdminPage && (
             <Link to="/admin" className="text-[#E5E4E2] hover:text-white transition-colors">Dashboard</Link>
           )}

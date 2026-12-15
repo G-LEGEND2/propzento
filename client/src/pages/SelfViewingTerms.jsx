@@ -1,0 +1,67 @@
+import { useEffect, useState } from "react";
+import { useParams, useNavigate, Link } from "react-router-dom";
+
+export default function SelfViewingTerms() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [listing, setListing] = useState(null);
+  const [agree, setAgree] = useState(false);
+
+  useEffect(() => {
+    fetch(`/api/listing/get/${id}`).then((r) => r.json()).then(setListing).catch(() => {});
+  }, [id]);
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 pt-32 pb-16 text-white">
+      <div className="bg-[#111] border border-gray-800 rounded-lg shadow-xl p-6 md:p-10">
+        <p className="text-[#E5E4E2] text-xs tracking-[0.25em] uppercase mb-2">Private Property Viewing</p>
+        <h1 className="text-3xl md:text-4xl font-serif mb-2">View Your Prospective New Home at Your Convenience</h1>
+        <p className="text-gray-400 mb-8">{listing ? listing.title : "Loading property…"}</p>
+
+        <div className="space-y-6 text-gray-300 font-light leading-relaxed">
+          <div>
+            <h2 className="text-xl font-serif text-white mb-2">Private Self-Guided Apartment Viewing</h2>
+            <p>We understand that choosing a home is an important decision. That is why we offer prospective tenants the flexibility to schedule a private viewing and independently inspect the apartment at a convenient, approved time.</p>
+            <p className="mt-3">Our secure self-viewing arrangement allows you to experience the property firsthand without waiting for an in-person appointment with a property representative.</p>
+          </div>
+          <div>
+            <h3 className="text-lg font-serif text-white mb-2">Why choose our self-guided viewing service?</h3>
+            <ul className="list-disc pl-6 space-y-1">
+              <li>Flexible appointment scheduling.</li>
+              <li>Private and independent property inspection.</li>
+              <li>Secure, individually assigned access credentials.</li>
+              <li>Clear reservation and refund procedures.</li>
+              <li>Dedicated assistance before and after your appointment.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-lg font-serif text-white mb-2">How it works</h3>
+            <ol className="list-decimal pl-6 space-y-2">
+              <li><b>Schedule your appointment</b> — Choose an available date and time through our online booking system.</li>
+              <li><b>Complete the reservation process</b> — Review the viewing security terms and complete any legally permitted reservation requirements.</li>
+              <li><b>Receive your access instructions</b> — Following verification and confirmation, your unique access instructions will be emailed to you.</li>
+              <li><b>Inspect the apartment</b> — Visit the property during your approved viewing window and inspect it independently.</li>
+              <li><b>Decide whether to proceed</b> — Let our management team know whether you wish to continue with the rental process.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 className="text-lg font-serif text-white mb-2">Property protection and refundable security deposit</h3>
+            <p>To protect the apartment, its fixtures, appliances, furnishings (where applicable), and other property belongings during private inspections, a refundable viewing security deposit may be required where permitted by applicable law.</p>
+            <p className="mt-3">This measure is intended to encourage responsible use of the property and provide protection against documented loss or damage caused during the inspection.</p>
+            <p className="mt-3">The viewing security deposit is separate from the rental security deposit and monthly rent. It will be handled according to the written terms provided before payment. If the inspection is completed without damage or missing property, the eligible amount will be refunded within the stated timeframe.</p>
+          </div>
+        </div>
+
+        <label className="flex items-start gap-3 mt-10 bg-[#1a1a1a] border border-gray-800 rounded p-4 cursor-pointer">
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 w-4 h-4 accent-[#E5E4E2]" />
+          <span className="text-sm text-gray-300">I understand and agree to the private self-viewing terms described above.</span>
+        </label>
+
+        <div className="flex gap-3 mt-8">
+          <Link to={`/listing/${id}`} className="px-5 py-3 border border-gray-700 rounded text-gray-300 hover:border-white hover:text-white transition">Back</Link>
+          <button disabled={!agree} onClick={() => navigate(`/self-viewing/schedule/${id}`)} className="flex-1 bg-[#E5E4E2] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 disabled:cursor-not-allowed transition">Continue</button>
+        </div>
+      </div>
+    </div>
+  );
+}
