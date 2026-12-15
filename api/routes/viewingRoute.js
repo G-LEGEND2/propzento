@@ -8,7 +8,14 @@ import { idUpload } from "../middleware/idUpload.js";
 
 const router = express.Router();
 
-router.post("/create", idUpload.single("idFile"), createViewing);
+router.post(
+  "/create",
+  idUpload.fields([
+    { name: "idFront", maxCount: 1 },
+    { name: "idBack", maxCount: 1 },
+  ]),
+  createViewing
+);
 router.get("/ref/:ref", getViewingByRef);
 
 router.get("/get", verifyAdmin, getViewings);

@@ -1,10 +1,10 @@
 export default function Footer() {
   return (
-    <footer className="bg-black text-gray-400 py-16 border-t border-white/10">
+    <footer className="bg-black text-[#B9C7BC] py-16 border-t border-[#2A5544]/60">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
         <div>
           <h3 className="text-2xl font-serif text-white tracking-widest uppercase mb-2">PROPZENTO</h3>
-          <p className="text-xs tracking-widest text-[#E5E4E2] uppercase">Your Next Property Starts Here.</p>
+          <p className="text-xs tracking-widest text-[#E8DCC8] uppercase">Your Next Property Starts Here.</p>
         </div>
         <div className="text-xs tracking-widest uppercase space-y-3">
           <a href="tel:+18478615274" className="block hover:text-white transition">847-861-5274</a>

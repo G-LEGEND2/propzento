@@ -30,13 +30,13 @@ export default function Home() {
         <div className="absolute inset-0 flex items-end pb-32 z-10">
           <div className="max-w-7xl mx-auto px-6 w-full">
             <h1 className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight max-w-3xl">
-              Find Your Place.<br/><span className="italic text-[#E5E4E2]">Discover</span> Your Possibilities.
+              Find Your Place.<br/><span className="italic text-[#E8DCC8]">Discover</span> Your Possibilities.
             </h1>
             <div className="flex items-center gap-6">
-              <Link to="/search" className="bg-white text-black px-8 py-4 text-xs tracking-widest uppercase font-semibold hover:bg-[#E5E4E2] transition-all">
+              <Link to="/search" className="bg-white text-black px-8 py-4 text-xs tracking-widest uppercase font-semibold hover:bg-[#E8DCC8] transition-all">
                 Explore Properties
               </Link>
-              <div className="hidden md:block h-[1px] w-24 bg-[#E5E4E2]"></div>
+              <div className="hidden md:block h-[1px] w-24 bg-[#E8DCC8]"></div>
               <p className="text-white/70 text-sm tracking-wider uppercase">Tinley Park, Illinois</p>
             </div>
           </div>
@@ -45,12 +45,12 @@ export default function Home() {
 
       <section className="max-w-7xl mx-auto px-6 py-24">
         <div className="text-center mb-16">
-          <span className="text-[#E5E4E2] text-xs tracking-[0.3em] uppercase mb-3 block">Featured Opportunities</span>
+          <span className="text-[#E8DCC8] text-xs tracking-[0.3em] uppercase mb-3 block">Featured Opportunities</span>
           <h2 className="text-4xl font-serif text-white">Available Properties</h2>
         </div>
 
         {listings.length === 0 ? (
-          <p className="text-center text-gray-500 font-light">New properties arriving soon.</p>
+          <p className="text-center text-[#8FA396] font-light">New properties arriving soon.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {listings.map(l => <ListingItem key={l._id} listing={l} />)}

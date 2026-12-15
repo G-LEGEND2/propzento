@@ -29,7 +29,7 @@ export default function AdminLogin() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-[#111] border border-gray-800 rounded-lg shadow p-8 text-white">
+      <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow p-8 text-white">
         <h1 className="text-2xl font-bold mb-6 text-center">Admin Login</h1>
         {error && (
           <p className="bg-red-50 text-red-700 text-sm px-3 py-2 rounded mb-4">
@@ -42,7 +42,7 @@ export default function AdminLogin() {
             placeholder="Username"
             value={form.username}
             onChange={(e) => setForm({ ...form, username: e.target.value })}
-            className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]"
+            className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]"
             required
           />
           <input
@@ -50,12 +50,12 @@ export default function AdminLogin() {
             placeholder="Password"
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
-            className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]"
+            className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]"
             required
           />
           <button
             disabled={loading}
-            className="w-full bg-[#E5E4E2] text-black py-2 rounded hover:bg-[#b8952b] disabled:opacity-60"
+            className="w-full bg-[#E8DCC8] text-black py-2 rounded hover:bg-[#b8952b] disabled:opacity-60"
           >
             {loading ? "Logging in…" : "Login"}
           </button>

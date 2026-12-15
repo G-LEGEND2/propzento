@@ -54,48 +54,48 @@ export default function Career() {
     setUploading(false);
   };
 
-  if (loading) return <p className="p-8 text-gray-500 pt-32">Loading…</p>;
+  if (loading) return <p className="p-8 text-[#8FA396] pt-32">Loading…</p>;
   if (!settings) return <p className="p-8 text-red-500 pt-32">Could not load career status.</p>;
 
   return (
     <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 text-white">
-      <div className="bg-[#111] border border-gray-800 rounded-lg shadow-xl p-6 md:p-10">
-        <p className="text-[#E5E4E2] text-xs tracking-[0.25em] uppercase mb-2">Careers at Propzento</p>
+      <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-6 md:p-10">
+        <p className="text-[#E8DCC8] text-xs tracking-[0.25em] uppercase mb-2">Careers at Propzento</p>
         <h1 className="text-3xl md:text-4xl font-serif mb-4">{settings.isOpen ? "Join Our Team" : "Career Applications"}</h1>
 
         {!settings.isOpen ? (
           <>
-            <p className="text-gray-400 mb-6">Career applications are currently closed. Check back later, or drop your email so we can contact you when positions open.</p>
+            <p className="text-[#B9C7BC] mb-6">Career applications are currently closed. Check back later, or drop your email so we can contact you when positions open.</p>
             <form onSubmit={submitWaitlist} className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-400 uppercase tracking-widest mb-2">Your email address</label>
-                <input type="email" required value={waitEmail} onChange={(e) => setWaitEmail(e.target.value)} placeholder="you@example.com" className="w-full bg-[#1a1a1a] border border-gray-700 rounded px-4 py-3 text-white focus:outline-none focus:border-[#E5E4E2]" />
+                <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">Your email address</label>
+                <input type="email" required value={waitEmail} onChange={(e) => setWaitEmail(e.target.value)} placeholder="you@example.com" className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-4 py-3 text-white focus:outline-none focus:border-[#E8DCC8]" />
               </div>
-              <button type="submit" className="w-full bg-[#E5E4E2] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded transition">Notify Me</button>
-              {waitMsg && <p className="text-sm text-gray-300 bg-[#1a1a1a] border border-gray-700 rounded px-4 py-2">{waitMsg}</p>}
+              <button type="submit" className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded transition">Notify Me</button>
+              {waitMsg && <p className="text-sm text-[#D6DFD6] bg-[#1C4739] border border-[#2A5544] rounded px-4 py-2">{waitMsg}</p>}
             </form>
           </>
         ) : (
           <>
-            <p className="text-gray-400 mb-6">To proceed with your application, please upload your government-issued ID. You will be redirected to the application form on the next step.</p>
+            <p className="text-[#B9C7BC] mb-6">To proceed with your application, please upload your government-issued ID. You will be redirected to the application form on the next step.</p>
             <form onSubmit={submitIds} className="space-y-5">
               <div>
-                <label className="block text-sm text-gray-400 uppercase tracking-widest mb-2">ID Front *</label>
-                <input type="file" accept="image/*" required onChange={(e) => setIdFront(e.target.files[0])} className="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E5E4E2] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+                <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">ID Front *</label>
+                <input type="file" accept="image/*" required onChange={(e) => setIdFront(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
               </div>
               <div>
-                <label className="block text-sm text-gray-400 uppercase tracking-widest mb-2">ID Back *</label>
-                <input type="file" accept="image/*" required onChange={(e) => setIdBack(e.target.files[0])} className="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E5E4E2] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+                <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">ID Back *</label>
+                <input type="file" accept="image/*" required onChange={(e) => setIdBack(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
               </div>
               {settings.requireSelfie && (
                 <div>
-                  <label className="block text-sm text-gray-400 uppercase tracking-widest mb-2">Photo of you holding your ID *</label>
-                  <input type="file" accept="image/*" required onChange={(e) => setSelfie(e.target.files[0])} className="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E5E4E2] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
-                  <p className="text-xs text-gray-500 mt-1">Make sure your face and ID are clearly visible.</p>
+                  <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">Photo of you holding your ID *</label>
+                  <input type="file" accept="image/*" required onChange={(e) => setSelfie(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+                  <p className="text-xs text-[#8FA396] mt-1">Make sure your face and ID are clearly visible.</p>
                 </div>
               )}
               {uploadErr && <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded px-4 py-2">{uploadErr}</p>}
-              <button type="submit" disabled={uploading} className="w-full bg-[#E5E4E2] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 transition">{uploading ? "Submitting…" : "Continue to Application Form"}</button>
+              <button type="submit" disabled={uploading} className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 transition">{uploading ? "Submitting…" : "Continue to Application Form"}</button>
             </form>
           </>
         )}

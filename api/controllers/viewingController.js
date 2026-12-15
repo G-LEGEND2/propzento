@@ -21,7 +21,8 @@ export const createViewing = async (req, res, next) => {
       return next(errorHandler(400, "You must agree to viewing rules"));
     if (infoConfirmed !== "true" && infoConfirmed !== true)
       return next(errorHandler(400, "You must confirm information is accurate"));
-    if (!req.file) return next(errorHandler(400, "Government ID file is required"));
+    if (!req.files?.idFront?.[0] || !req.files?.idBack?.[0])
+      return next(errorHandler(400, "ID front and back are required"));
 
     const listing = await Listing.findById(listingId);
     if (!listing) return next(errorHandler(404, "Listing not found"));
@@ -34,8 +35,10 @@ export const createViewing = async (req, res, next) => {
       preferredDate, preferredTime,
       alternateDate: alternateDate || "",
       alternateTime: alternateTime || "",
-      idFileName: req.file.originalname,
-      idFilePath: `/uploads/ids/${req.file.filename}`,
+      idFrontFileName: req.files.idFront[0].originalname,
+      idFrontPath: `/uploads/ids/${req.files.idFront[0].filename}`,
+      idBackFileName: req.files.idBack[0].originalname,
+      idBackPath: `/uploads/ids/${req.files.idBack[0].filename}`,
       termsAgreed: true,
       infoConfirmed: true,
       bookingRef: makeRef(),

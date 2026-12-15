@@ -83,40 +83,40 @@ export default function AdminListingForm() {
       <h1 className="text-3xl font-bold mb-6">{isEdit ? "Edit Listing" : "New Listing"}</h1>
       {error && <p className="bg-red-50 text-red-700 text-sm px-3 py-2 rounded mb-4">{error}</p>}
 
-      <form onSubmit={onSubmit} className="bg-[#111] border border-gray-800 rounded-lg shadow p-6 space-y-4 text-white">
-        <input name="title" placeholder="Title" value={form.title} onChange={onChange} required className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
-        <input name="location" placeholder="Location (e.g. 515 N State St, Chicago)" value={form.location} onChange={onChange} required className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
-        <textarea name="description" placeholder="Description" value={form.description} onChange={onChange} required rows={4} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
+      <form onSubmit={onSubmit} className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow p-6 space-y-4 text-white">
+        <input name="title" placeholder="Title" value={form.title} onChange={onChange} required className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
+        <input name="location" placeholder="Location (e.g. 515 N State St, Chicago)" value={form.location} onChange={onChange} required className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
+        <textarea name="description" placeholder="Description" value={form.description} onChange={onChange} required rows={4} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
 
         {/* Numbers Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <input name="price" type="number" placeholder="Price ($)" value={form.price} onChange={onChange} required className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
-          <input name="bedrooms" type="number" placeholder="Beds" value={form.bedrooms} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
-          <input name="bathrooms" type="number" placeholder="Baths" value={form.bathrooms} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
-          <input name="toilets" type="number" placeholder="Toilets" value={form.toilets} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
+          <input name="price" type="number" placeholder="Price ($)" value={form.price} onChange={onChange} required className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
+          <input name="bedrooms" type="number" placeholder="Beds" value={form.bedrooms} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
+          <input name="bathrooms" type="number" placeholder="Baths" value={form.bathrooms} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
+          <input name="toilets" type="number" placeholder="Toilets" value={form.toilets} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <select name="type" value={form.type} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]">
+          <select name="type" value={form.type} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]">
             <option value="sale">For Sale</option><option value="rent">For Rent</option>
           </select>
-          <select name="status" value={form.status} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]">
+          <select name="status" value={form.status} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]">
             <option value="available">Available</option><option value="sold">Sold</option><option value="rented">Rented</option><option value="unavailable">Unavailable</option>
           </select>
-          <input name="listedAt" type="date" value={form.listedAt} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
+          <input name="listedAt" type="date" value={form.listedAt} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
         </div>
 
-        <input name="videoUrl" placeholder="Video URL (Optional)" value={form.videoUrl} onChange={onChange} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
+        <input name="videoUrl" placeholder="Video URL (Optional)" value={form.videoUrl} onChange={onChange} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
         
         <div>
           <label className="block font-semibold text-gray-200 mb-2">Amenities (comma separated)</label>
-          <input placeholder="Fitted kitchen, Air conditioning, Security gate" value={amenitiesInput} onChange={(e) => setAmenitiesInput(e.target.value)} className="w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-[#E5E4E2]" />
+          <input placeholder="Fitted kitchen, Air conditioning, Security gate" value={amenitiesInput} onChange={(e) => setAmenitiesInput(e.target.value)} className="w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-2 focus:outline-none focus:border-[#E8DCC8]" />
         </div>
 
         <div>
           <label className="block font-semibold text-gray-200 mb-2">Images</label>
           <input type="file" accept="image/*" multiple onChange={onUpload} disabled={uploading} className="block w-full text-sm" />
-          {uploading && <p className="text-sm text-[#E5E4E2] mt-2">Uploading…</p>}
+          {uploading && <p className="text-sm text-[#E8DCC8] mt-2">Uploading…</p>}
           {form.images.length > 0 && (
             <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-4">
               {form.images.map((url, i) => (
@@ -129,7 +129,7 @@ export default function AdminListingForm() {
           )}
         </div>
 
-        <button disabled={saving || uploading} className="bg-[#E5E4E2] text-black px-6 py-2 rounded hover:bg-[#5e1c25] disabled:opacity-60">
+        <button disabled={saving || uploading} className="bg-[#E8DCC8] text-black px-6 py-2 rounded hover:bg-[#5e1c25] disabled:opacity-60">
           {saving ? "Saving…" : isEdit ? "Update Listing" : "Create Listing"}
         </button>
       </form>

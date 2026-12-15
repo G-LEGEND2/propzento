@@ -38,17 +38,17 @@ export default function Search() {
 
   const onChange = (e) => setFilters({ ...filters, [e.target.name]: e.target.value });
 
-  const inputClass = "w-full bg-[#1a1a1a] text-white border border-gray-700 rounded px-3 py-3 focus:outline-none focus:border-[#E5E4E2]";
-  const labelClass = "block text-xs tracking-widest uppercase text-gray-400 mb-2";
+  const inputClass = "w-full bg-[#1C4739] text-white border border-[#2A5544] rounded px-3 py-3 focus:outline-none focus:border-[#E8DCC8]";
+  const labelClass = "block text-xs tracking-widest uppercase text-[#B9C7BC] mb-2";
 
   return (
-    <div className="min-h-screen bg-[#050505] pt-32 pb-24 px-6 text-white">
+    <div className="min-h-screen bg-[#0A1F19] pt-32 pb-24 px-6 text-white">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl font-serif mb-8 text-white">Explore Properties</h1>
 
         <form
           onSubmit={(e) => { e.preventDefault(); fetchListings(); }}
-          className="bg-[#111] border border-gray-800 rounded-lg p-6 grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
+          className="bg-[#163B30] border border-[#2A5544] rounded-lg p-6 grid grid-cols-1 md:grid-cols-3 gap-6 mb-12"
         >
           <div className="md:col-span-3">
             <label className={labelClass}>Search</label>
@@ -85,16 +85,16 @@ export default function Search() {
           </div>
 
           <div className="md:col-span-3">
-            <button type="submit" className="w-full bg-[#E5E4E2] text-black font-semibold tracking-widest uppercase py-4 rounded hover:bg-white transition">
+            <button type="submit" className="w-full bg-[#E8DCC8] text-black font-semibold tracking-widest uppercase py-4 rounded hover:bg-white transition">
               {loading ? "Searching..." : "Search Properties"}
             </button>
           </div>
         </form>
 
         {loading ? (
-          <p className="text-gray-500">Loading…</p>
+          <p className="text-[#8FA396]">Loading…</p>
         ) : listings.length === 0 ? (
-          <p className="text-gray-500">No listings match your search.</p>
+          <p className="text-[#8FA396]">No listings match your search.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
             {listings.map((l) => (

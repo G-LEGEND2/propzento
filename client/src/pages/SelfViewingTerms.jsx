@@ -13,12 +13,12 @@ export default function SelfViewingTerms() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 pt-32 pb-16 text-white">
-      <div className="bg-[#111] border border-gray-800 rounded-lg shadow-xl p-6 md:p-10">
-        <p className="text-[#E5E4E2] text-xs tracking-[0.25em] uppercase mb-2">Private Property Viewing</p>
+      <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-6 md:p-10">
+        <p className="text-[#E8DCC8] text-xs tracking-[0.25em] uppercase mb-2">Private Property Viewing</p>
         <h1 className="text-3xl md:text-4xl font-serif mb-2">View Your Prospective New Home at Your Convenience</h1>
-        <p className="text-gray-400 mb-8">{listing ? listing.title : "Loading property…"}</p>
+        <p className="text-[#B9C7BC] mb-8">{listing ? listing.title : "Loading property…"}</p>
 
-        <div className="space-y-6 text-gray-300 font-light leading-relaxed">
+        <div className="space-y-6 text-[#D6DFD6] font-light leading-relaxed">
           <div>
             <h2 className="text-xl font-serif text-white mb-2">Private Self-Guided Apartment Viewing</h2>
             <p>We understand that choosing a home is an important decision. That is why we offer prospective tenants the flexibility to schedule a private viewing and independently inspect the apartment at a convenient, approved time.</p>
@@ -52,14 +52,14 @@ export default function SelfViewingTerms() {
           </div>
         </div>
 
-        <label className="flex items-start gap-3 mt-10 bg-[#1a1a1a] border border-gray-800 rounded p-4 cursor-pointer">
-          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 w-4 h-4 accent-[#E5E4E2]" />
-          <span className="text-sm text-gray-300">I understand and agree to the private self-viewing terms described above.</span>
+        <label className="flex items-start gap-3 mt-10 bg-[#1C4739] border border-[#2A5544] rounded p-4 cursor-pointer">
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 w-4 h-4 accent-[#E8DCC8]" />
+          <span className="text-sm text-[#D6DFD6]">I understand and agree to the private self-viewing terms described above.</span>
         </label>
 
         <div className="flex gap-3 mt-8">
-          <Link to={`/listing/${id}`} className="px-5 py-3 border border-gray-700 rounded text-gray-300 hover:border-white hover:text-white transition">Back</Link>
-          <button disabled={!agree} onClick={() => navigate(`/self-viewing/schedule/${id}`)} className="flex-1 bg-[#E5E4E2] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 disabled:cursor-not-allowed transition">Continue</button>
+          <Link to={`/listing/${id}`} className="px-5 py-3 border border-[#2A5544] rounded text-[#D6DFD6] hover:border-white hover:text-white transition">Back</Link>
+          <button disabled={!agree} onClick={() => navigate(`/self-viewing/schedule/${id}`)} className="flex-1 bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 disabled:cursor-not-allowed transition">Continue</button>
         </div>
       </div>
     </div>

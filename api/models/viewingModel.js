@@ -12,8 +12,12 @@ const viewingSchema = new mongoose.Schema(
     preferredTime: { type: String, required: true },
     alternateDate: { type: String, default: "" },
     alternateTime: { type: String, default: "" },
-    idFileName: { type: String, required: true },
-    idFilePath: { type: String, required: true },
+
+    idFrontFileName: { type: String, required: true },
+    idFrontPath: { type: String, required: true },
+    idBackFileName: { type: String, required: true },
+    idBackPath: { type: String, required: true },
+
     termsAgreed: { type: Boolean, required: true, default: false },
     infoConfirmed: { type: Boolean, required: true, default: false },
     bookingRef: { type: String, required: true, unique: true, index: true },

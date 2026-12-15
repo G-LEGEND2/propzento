@@ -20,7 +20,7 @@ import AdminCareer from "./pages/AdminCareer.jsx";
 
 export default function App() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#0a0a0a]">
+    <div className="flex flex-col min-h-screen bg-[#0A1F19]">
       <Header />
       <main className="flex-grow">
         <Routes>

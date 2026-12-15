@@ -101,19 +101,19 @@ export default function AdminDashboard() {
         <div className="flex items-center gap-3 flex-wrap">
           <Link
             to="/admin/viewings"
-            className="bg-[#1a1a1a] border border-[#E5E4E2] text-[#E5E4E2] px-4 py-2 rounded hover:bg-[#E5E4E2] hover:text-black transition"
+            className="bg-[#1C4739] border border-[#E8DCC8] text-[#E8DCC8] px-4 py-2 rounded hover:bg-[#E8DCC8] hover:text-black transition"
           >
             Viewings
           </Link>
           <Link
             to="/admin/career"
-            className="bg-[#1a1a1a] border border-[#E5E4E2] text-[#E5E4E2] px-4 py-2 rounded hover:bg-[#E5E4E2] hover:text-black transition"
+            className="bg-[#1C4739] border border-[#E8DCC8] text-[#E8DCC8] px-4 py-2 rounded hover:bg-[#E8DCC8] hover:text-black transition"
           >
             Career
           </Link>
           <Link
             to="/admin/new"
-            className="bg-[#E5E4E2] text-black px-4 py-2 rounded hover:bg-[#5e1c25]"
+            className="bg-[#E8DCC8] text-black px-4 py-2 rounded hover:bg-[#5e1c25]"
           >
             + New Listing
           </Link>
@@ -121,13 +121,13 @@ export default function AdminDashboard() {
       </div>
 
       {loading ? (
-        <p className="text-gray-500">Loading…</p>
+        <p className="text-[#8FA396]">Loading…</p>
       ) : listings.length === 0 ? (
-        <p className="text-gray-500">No listings yet. Create your first one.</p>
+        <p className="text-[#8FA396]">No listings yet. Create your first one.</p>
       ) : (
-        <div className="bg-[#111] border border-gray-800 rounded-lg shadow overflow-x-auto">
+        <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a] text-gray-300 text-left">
+            <thead className="bg-[#1C4739] text-[#D6DFD6] text-left">
               <tr>
                 <th className="p-3">Image</th>
                 <th className="p-3">Title</th>
@@ -140,7 +140,7 @@ export default function AdminDashboard() {
             </thead>
             <tbody>
               {listings.map((l) => (
-                <tr key={l._id} className="border-t border-gray-800 align-top">
+                <tr key={l._id} className="border-t border-[#2A5544] align-top">
                   <td className="p-3">
                     {l.images?.[0] ? (
                       <img
@@ -149,12 +149,12 @@ export default function AdminDashboard() {
                         className="w-16 h-12 object-cover rounded"
                       />
                     ) : (
-                      <span className="text-gray-400 text-xs">—</span>
+                      <span className="text-[#B9C7BC] text-xs">—</span>
                     )}
                   </td>
                   <td className="p-3 font-medium">
                     {l.title}
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-[#8FA396]">
                       {new Date(l.listedAt).toLocaleDateString()}
                     </div>
                   </td>
@@ -190,7 +190,7 @@ export default function AdminDashboard() {
                             if (v === "" || v === undefined) return;
                             adjustViews(l._id, v, "set");
                           }}
-                          className="text-xs bg-[#E5E4E2] text-black px-2 py-1 rounded"
+                          className="text-xs bg-[#E8DCC8] text-black px-2 py-1 rounded"
                           title="Set views to this number"
                         >
                           Set
@@ -216,14 +216,14 @@ export default function AdminDashboard() {
                     <div className="flex flex-col gap-1">
                       <Link
                         to={`/admin/edit/${l._id}`}
-                        className="text-[#E5E4E2] hover:underline text-xs"
+                        className="text-[#E8DCC8] hover:underline text-xs"
                       >
                         Edit
                       </Link>
                       <select
                         onChange={(e) => changeStatus(l._id, e.target.value)}
                         value={l.status}
-                        className="text-xs bg-[#1a1a1a] text-white border border-gray-700 rounded px-1 focus:outline-none"
+                        className="text-xs bg-[#1C4739] text-white border border-[#2A5544] rounded px-1 focus:outline-none"
                       >
                         <option value="available">Available</option>
                         <option value="sold">Sold</option>

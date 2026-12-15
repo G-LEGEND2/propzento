@@ -93,58 +93,58 @@ export default function AdminCareer() {
     } catch { alert("Could not delete"); }
   };
 
-  if (loading || !settings) return <p className="p-8 text-gray-500 pt-32">Loading…</p>;
+  if (loading || !settings) return <p className="p-8 text-[#8FA396] pt-32">Loading…</p>;
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-32 pb-16 text-white">
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <h1 className="text-3xl font-bold">Career Settings</h1>
-        <Link to="/admin" className="bg-[#E5E4E2] text-black px-4 py-2 rounded hover:bg-white">← Back to dashboard</Link>
+        <Link to="/admin" className="bg-[#E8DCC8] text-black px-4 py-2 rounded hover:bg-white">← Back to dashboard</Link>
       </div>
 
-      <div className="bg-[#111] border border-gray-800 rounded-lg shadow-xl p-6 mb-6 space-y-6">
+      <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-6 mb-6 space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold">Career Form Status</h2>
-            <p className="text-sm text-gray-400">Currently: <span className={settings.isOpen ? "text-green-400 font-semibold" : "text-red-400 font-semibold"}>{settings.isOpen ? "OPEN" : "CLOSED"}</span></p>
+            <p className="text-sm text-[#B9C7BC]">Currently: <span className={settings.isOpen ? "text-green-400 font-semibold" : "text-red-400 font-semibold"}>{settings.isOpen ? "OPEN" : "CLOSED"}</span></p>
           </div>
           <button onClick={toggleOpen} disabled={saving} className={`px-6 py-3 rounded font-bold uppercase tracking-widest text-sm transition ${settings.isOpen ? "bg-red-600 hover:bg-red-700 text-white" : "bg-green-600 hover:bg-green-700 text-white"}`}>{settings.isOpen ? "Close Career Form" : "Open Career Form"}</button>
         </div>
 
         <div>
           <h2 className="text-lg font-bold mb-2">Application Form URL</h2>
-          <p className="text-sm text-gray-400 mb-3">Paste the URL of your Google Form (or any form). Users will be sent here after submitting their ID.</p>
+          <p className="text-sm text-[#B9C7BC] mb-3">Paste the URL of your Google Form (or any form). Users will be sent here after submitting their ID.</p>
           <div className="flex gap-2 flex-wrap">
-            <input type="url" value={formUrlDraft} onChange={(e) => setFormUrlDraft(e.target.value)} placeholder="https://forms.gle/..." className="flex-1 min-w-[260px] bg-[#1a1a1a] border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-[#E5E4E2]" />
-            <button onClick={saveUrl} disabled={saving} className="bg-[#E5E4E2] text-black px-4 py-2 rounded hover:bg-white disabled:opacity-40 font-bold uppercase tracking-widest text-xs">Save URL</button>
+            <input type="url" value={formUrlDraft} onChange={(e) => setFormUrlDraft(e.target.value)} placeholder="https://forms.gle/..." className="flex-1 min-w-[260px] bg-[#1C4739] border border-[#2A5544] rounded px-4 py-2 text-white focus:outline-none focus:border-[#E8DCC8]" />
+            <button onClick={saveUrl} disabled={saving} className="bg-[#E8DCC8] text-black px-4 py-2 rounded hover:bg-white disabled:opacity-40 font-bold uppercase tracking-widest text-xs">Save URL</button>
             {settings.formUrl && (
               <>
-                <a href={settings.formUrl} target="_blank" rel="noreferrer" className="border border-[#E5E4E2] text-[#E5E4E2] px-4 py-2 rounded hover:bg-[#E5E4E2] hover:text-black">Open ↗</a>
+                <a href={settings.formUrl} target="_blank" rel="noreferrer" className="border border-[#E8DCC8] text-[#E8DCC8] px-4 py-2 rounded hover:bg-[#E8DCC8] hover:text-black">Open ↗</a>
                 <button onClick={clearUrl} className="text-red-400 px-3 py-2 hover:underline">Delete URL</button>
               </>
             )}
           </div>
-          {settings.formUrl && <p className="text-xs text-gray-500 mt-2 break-all">Current: <b className="text-gray-300">{settings.formUrl}</b></p>}
+          {settings.formUrl && <p className="text-xs text-[#8FA396] mt-2 break-all">Current: <b className="text-[#D6DFD6]">{settings.formUrl}</b></p>}
         </div>
 
-        <div className="flex items-center justify-between border-t border-gray-800 pt-4">
+        <div className="flex items-center justify-between border-t border-[#2A5544] pt-4">
           <div>
             <h2 className="text-lg font-bold">Require "Photo holding ID"</h2>
-            <p className="text-sm text-gray-400">If ON, applicants must upload a selfie holding their ID (in addition to front/back).</p>
+            <p className="text-sm text-[#B9C7BC]">If ON, applicants must upload a selfie holding their ID (in addition to front/back).</p>
           </div>
-          <button onClick={toggleSelfie} disabled={saving} className={`px-6 py-2 rounded font-bold uppercase tracking-widest text-xs ${settings.requireSelfie ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300"}`}>{settings.requireSelfie ? "ON" : "OFF"}</button>
+          <button onClick={toggleSelfie} disabled={saving} className={`px-6 py-2 rounded font-bold uppercase tracking-widest text-xs ${settings.requireSelfie ? "bg-green-600 text-white" : "bg-gray-700 text-[#D6DFD6]"}`}>{settings.requireSelfie ? "ON" : "OFF"}</button>
         </div>
 
-        {msg && <p className="text-sm text-gray-300">{msg}</p>}
+        {msg && <p className="text-sm text-[#D6DFD6]">{msg}</p>}
       </div>
 
-      <div className="bg-[#111] border border-gray-800 rounded-lg shadow overflow-x-auto mb-6">
-        <h2 className="text-lg font-bold p-4 border-b border-gray-800">ID Submissions</h2>
+      <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow overflow-x-auto mb-6">
+        <h2 className="text-lg font-bold p-4 border-b border-[#2A5544]">ID Submissions</h2>
         {applications.length === 0 ? (
-          <p className="p-4 text-gray-500">No submissions yet.</p>
+          <p className="p-4 text-[#8FA396]">No submissions yet.</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a] text-gray-300 text-left">
+            <thead className="bg-[#1C4739] text-[#D6DFD6] text-left">
               <tr>
                 <th className="p-3">Date</th><th className="p-3">ID Front</th><th className="p-3">ID Back</th>
                 <th className="p-3">Selfie</th><th className="p-3">Status</th><th className="p-3">Actions</th>
@@ -152,14 +152,14 @@ export default function AdminCareer() {
             </thead>
             <tbody>
               {applications.map((a) => (
-                <tr key={a._id} className="border-t border-gray-800 align-top">
+                <tr key={a._id} className="border-t border-[#2A5544] align-top">
                   <td className="p-3 text-xs">{new Date(a.createdAt).toLocaleString()}</td>
-                  <td className="p-3"><a href={a.idFrontPath} target="_blank" rel="noreferrer" className="text-[#E5E4E2] hover:underline text-xs font-semibold">View Front</a></td>
-                  <td className="p-3"><a href={a.idBackPath} target="_blank" rel="noreferrer" className="text-[#E5E4E2] hover:underline text-xs font-semibold">View Back</a></td>
-                  <td className="p-3">{a.selfiePath ? (<a href={a.selfiePath} target="_blank" rel="noreferrer" className="text-[#E5E4E2] hover:underline text-xs font-semibold">View Selfie</a>) : (<span className="text-gray-500 text-xs">—</span>)}</td>
+                  <td className="p-3"><a href={a.idFrontPath} target="_blank" rel="noreferrer" className="text-[#E8DCC8] hover:underline text-xs font-semibold">View Front</a></td>
+                  <td className="p-3"><a href={a.idBackPath} target="_blank" rel="noreferrer" className="text-[#E8DCC8] hover:underline text-xs font-semibold">View Back</a></td>
+                  <td className="p-3">{a.selfiePath ? (<a href={a.selfiePath} target="_blank" rel="noreferrer" className="text-[#E8DCC8] hover:underline text-xs font-semibold">View Selfie</a>) : (<span className="text-[#8FA396] text-xs">—</span>)}</td>
                   <td className="p-3"><span className={`text-xs px-2 py-1 rounded capitalize ${appStatusColors[a.status]}`}>{a.status}</span></td>
                   <td className="p-3">
-                    <select value={a.status} onChange={(e) => updateApp(a._id, e.target.value)} className="text-xs bg-[#1a1a1a] text-white border border-gray-700 rounded px-1 py-1 mb-1">
+                    <select value={a.status} onChange={(e) => updateApp(a._id, e.target.value)} className="text-xs bg-[#1C4739] text-white border border-[#2A5544] rounded px-1 py-1 mb-1">
                       <option value="new">New</option><option value="contacted">Contacted</option>
                       <option value="hired">Hired</option><option value="rejected">Rejected</option>
                     </select>
@@ -172,18 +172,18 @@ export default function AdminCareer() {
         )}
       </div>
 
-      <div className="bg-[#111] border border-gray-800 rounded-lg shadow overflow-x-auto">
-        <h2 className="text-lg font-bold p-4 border-b border-gray-800">Career Waitlist Emails</h2>
+      <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow overflow-x-auto">
+        <h2 className="text-lg font-bold p-4 border-b border-[#2A5544]">Career Waitlist Emails</h2>
         {waitlist.length === 0 ? (
-          <p className="p-4 text-gray-500">No emails yet.</p>
+          <p className="p-4 text-[#8FA396]">No emails yet.</p>
         ) : (
           <table className="w-full text-sm">
-            <thead className="bg-[#1a1a1a] text-gray-300 text-left">
+            <thead className="bg-[#1C4739] text-[#D6DFD6] text-left">
               <tr><th className="p-3">Email</th><th className="p-3">Date</th><th className="p-3">Actions</th></tr>
             </thead>
             <tbody>
               {waitlist.map((w) => (
-                <tr key={w._id} className="border-t border-gray-800">
+                <tr key={w._id} className="border-t border-[#2A5544]">
                   <td className="p-3">{w.email}</td>
                   <td className="p-3 text-xs">{new Date(w.createdAt).toLocaleString()}</td>
                   <td className="p-3"><button onClick={() => deleteWait(w._id)} className="text-red-400 hover:underline text-xs">Delete</button></td>
