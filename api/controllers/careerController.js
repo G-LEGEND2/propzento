@@ -2,16 +2,21 @@ import { CareerSettings, CareerApplication, CareerWaitlist } from "../models/car
 import { errorHandler } from "../utils/error.js";
 import { sendCareerSubmissionNotice } from "../utils/sendCareerEmail.js";
 
+// PUBLIC
 export const getCareerSettings = async (req, res, next) => {
   try {
     let settings = await CareerSettings.findOne();
     if (!settings) settings = await CareerSettings.create({});
     res.status(200).json({
-      isOpen: settings.isOpen, formUrl: settings.formUrl, requireSelfie: settings.requireSelfie,
+      isOpen: settings.isOpen,
+      formUrl: settings.formUrl,
+      requireSelfie: settings.requireSelfie,
+      writeups: settings.writeups,
     });
   } catch (err) { next(err); }
 };
 
+// ADMIN — settings
 export const updateCareerSettings = async (req, res, next) => {
   try {
     const { isOpen, formUrl, requireSelfie } = req.body;
@@ -25,6 +30,44 @@ export const updateCareerSettings = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+// ADMIN — writeups
+export const addWriteup = async (req, res, next) => {
+  try {
+    const { topic, note } = req.body;
+    if (!topic || !note) return next(errorHandler(400, "Topic and note are required"));
+    let settings = await CareerSettings.findOne();
+    if (!settings) settings = await CareerSettings.create({});
+    settings.writeups.push({ topic: topic.trim(), note: note.trim() });
+    await settings.save();
+    res.status(201).json(settings);
+  } catch (err) { next(err); }
+};
+
+export const updateWriteup = async (req, res, next) => {
+  try {
+    const { topic, note } = req.body;
+    const settings = await CareerSettings.findOne();
+    if (!settings) return next(errorHandler(404, "Settings not found"));
+    const item = settings.writeups.id(req.params.writeupId);
+    if (!item) return next(errorHandler(404, "Writeup not found"));
+    if (typeof topic === "string") item.topic = topic.trim();
+    if (typeof note === "string") item.note = note.trim();
+    await settings.save();
+    res.status(200).json(settings);
+  } catch (err) { next(err); }
+};
+
+export const deleteWriteup = async (req, res, next) => {
+  try {
+    const settings = await CareerSettings.findOne();
+    if (!settings) return next(errorHandler(404, "Settings not found"));
+    settings.writeups.pull({ _id: req.params.writeupId });
+    await settings.save();
+    res.status(200).json(settings);
+  } catch (err) { next(err); }
+};
+
+// PUBLIC — apply
 export const createCareerApplication = async (req, res, next) => {
   try {
     const settings = await CareerSettings.findOne();

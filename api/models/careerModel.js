@@ -1,10 +1,19 @@
 import mongoose from "mongoose";
 
+const writeupSchema = new mongoose.Schema(
+  {
+    topic: { type: String, required: true, trim: true },
+    note: { type: String, required: true, trim: true },
+  },
+  { _id: true }
+);
+
 const careerSettingsSchema = new mongoose.Schema(
   {
     isOpen: { type: Boolean, default: false },
     formUrl: { type: String, default: "" },
     requireSelfie: { type: Boolean, default: true },
+    writeups: { type: [writeupSchema], default: [] },
   },
   { timestamps: true }
 );
