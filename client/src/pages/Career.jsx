@@ -8,16 +8,28 @@ export default function Career() {
   const [waitEmail, setWaitEmail] = useState("");
   const [waitMsg, setWaitMsg] = useState("");
 
+  const [form, setForm] = useState({
+    firstName: "", middleName: "", lastName: "",
+    roleApplyingFor: "",
+    address: "", dateOfBirth: "", currentEmployment: "",
+    phone: "", email: "",
+    criminalRecord: "", criminalRecordExplanation: "",
+    workPermissionUS: "", felonyConviction: "", felonyExplanation: "",
+    startAvailability: "", confirmed: false,
+  });
   const [idFront, setIdFront] = useState(null);
   const [idBack, setIdBack] = useState(null);
   const [selfie, setSelfie] = useState(null);
-  const [uploadErr, setUploadErr] = useState("");
-  const [uploading, setUploading] = useState(false);
+  const [err, setErr] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     fetch("/api/career/settings").then((r) => r.json()).then(setSettings).catch(() => {});
     setLoading(false);
   }, []);
+
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const submitWaitlist = async (e) => {
     e.preventDefault();
@@ -35,14 +47,16 @@ export default function Career() {
     } catch (err) { setWaitMsg("❌ " + err.message); }
   };
 
-  const submitIds = async (e) => {
+  const submitForm = async (e) => {
     e.preventDefault();
-    setUploadErr("");
-    if (!idFront || !idBack) return setUploadErr("Please upload both ID front and back.");
-    if (settings.requireSelfie && !selfie) return setUploadErr("Please upload the photo holding your ID.");
+    setErr("");
+    if (!form.confirmed) return setErr("Please confirm the information is true and complete.");
+    if (!idFront || !idBack) return setErr("Please upload ID Front and ID Back.");
+    if (settings.requireSelfie && !selfie) return setErr("Please upload the photo holding your ID.");
 
-    setUploading(true);
+    setSubmitting(true);
     const fd = new FormData();
+    Object.entries(form).forEach(([k, v]) => fd.append(k, String(v)));
     fd.append("idFront", idFront);
     fd.append("idBack", idBack);
     if (selfie) fd.append("selfie", selfie);
@@ -50,11 +64,10 @@ export default function Career() {
     try {
       const res = await fetch("/api/career/apply", { method: "POST", body: fd });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Upload failed");
-      if (settings.formUrl) window.location.href = settings.formUrl;
-      else setUploadErr("No application form URL configured. Contact admin.");
-    } catch (err) { setUploadErr(err.message); }
-    setUploading(false);
+      if (!res.ok) throw new Error(data.message || "Submission failed");
+      setDone(true);
+    } catch (e) { setErr(e.message); }
+    setSubmitting(false);
   };
 
   if (loading) return <p className="p-8 text-[#8FA396] pt-32">Loading…</p>;
@@ -62,7 +75,7 @@ export default function Career() {
 
   const hasWriteups = Array.isArray(settings.writeups) && settings.writeups.length > 0;
 
-  // Stage 1 — Write-up screen
+  // Stage 0 — Write-ups
   if (hasWriteups && !proceeded) {
     return (
       <div className="max-w-4xl mx-auto px-4 pt-32 pb-16 text-white">
@@ -79,10 +92,8 @@ export default function Career() {
             ))}
           </div>
 
-          <button
-            onClick={() => setProceeded(true)}
-            className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded transition"
-          >
+          <button onClick={() => setProceeded(true)}
+            className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded transition">
             Proceed
           </button>
         </div>
@@ -90,7 +101,24 @@ export default function Career() {
     );
   }
 
-  // Stage 2 — Open or Closed
+  // Done
+  if (done) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 pt-32 pb-16 text-white">
+        <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-8 text-center">
+          <div className="w-16 h-16 mx-auto rounded-full bg-[#E8DCC8] text-black flex items-center justify-center text-3xl font-bold mb-6">✓</div>
+          <h1 className="text-3xl font-serif mb-3">Application Submitted</h1>
+          <p className="text-[#B9C7BC] mb-2">Thank you for applying to Propzento.</p>
+          <p className="text-[#B9C7BC]">
+            A confirmation email has been sent to <strong className="text-[#E8DCC8]">{form.email}</strong>.
+            Please check your inbox (and spam folder) for updates.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Stage 2 — Open / Closed
   return (
     <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 text-white">
       <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-6 md:p-10">
@@ -107,7 +135,8 @@ export default function Career() {
             <form onSubmit={submitWaitlist} className="space-y-4">
               <div>
                 <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">Your email address</label>
-                <input type="email" required value={waitEmail} onChange={(e) => setWaitEmail(e.target.value)} placeholder="you@example.com" className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-4 py-3 text-white focus:outline-none focus:border-[#E8DCC8]" />
+                <input type="email" required value={waitEmail} onChange={(e) => setWaitEmail(e.target.value)} placeholder="you@example.com"
+                  className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-4 py-3 text-white focus:outline-none focus:border-[#E8DCC8]" />
               </div>
               <button type="submit" className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded transition">Notify Me</button>
               {waitMsg && <p className="text-sm text-[#D6DFD6] bg-[#1C4739] border border-[#2A5544] rounded px-4 py-2">{waitMsg}</p>}
@@ -116,26 +145,99 @@ export default function Career() {
         ) : (
           <>
             <p className="text-[#B9C7BC] mb-6">
-              To proceed with your application, please upload your government-issued ID. You will be redirected to the application form on the next step.
+              Fill out the application form below. You will receive a confirmation email once submitted.
             </p>
-            <form onSubmit={submitIds} className="space-y-5">
-              <div>
-                <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">ID Front *</label>
-                <input type="file" accept="image/*" required onChange={(e) => setIdFront(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+
+            <form onSubmit={submitForm} className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">First Name *</label><input name="firstName" required value={form.firstName} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">Middle Name</label><input name="middleName" value={form.middleName} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">Last Name *</label><input name="lastName" required value={form.lastName} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
               </div>
+
               <div>
-                <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">ID Back *</label>
-                <input type="file" accept="image/*" required onChange={(e) => setIdBack(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+                <label className="block text-sm text-[#B9C7BC] mb-1">Role applying for *</label>
+                <input name="roleApplyingFor" required value={form.roleApplyingFor} onChange={onChange} placeholder="e.g. Remote Listing Agent – United States" className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" />
               </div>
-              {settings.requireSelfie && (
+
+              <div>
+                <label className="block text-sm text-[#B9C7BC] mb-1">Address *</label>
+                <input name="address" required value={form.address} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">Date of Birth *</label><input type="date" name="dateOfBirth" required value={form.dateOfBirth} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">Current Employment *</label><input name="currentEmployment" required value={form.currentEmployment} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">Phone Number *</label><input name="phone" required value={form.phone} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
+                <div><label className="block text-sm text-[#B9C7BC] mb-1">Email *</label><input type="email" name="email" required value={form.email} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" /></div>
+              </div>
+
+              <div>
+                <label className="block text-sm text-[#B9C7BC] mb-1">Any criminal record? *</label>
+                <select name="criminalRecord" required value={form.criminalRecord} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white">
+                  <option value="">Select one</option><option value="Yes">Yes</option><option value="No">No</option>
+                </select>
+                {form.criminalRecord === "Yes" && (
+                  <textarea name="criminalRecordExplanation" value={form.criminalRecordExplanation} onChange={onChange} placeholder="If yes, please explain" rows={2} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 mt-2 text-white" />
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm text-[#B9C7BC] mb-1">Do you have permission to work in the US? *</label>
+                <select name="workPermissionUS" required value={form.workPermissionUS} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white">
+                  <option value="">Select one</option><option value="Yes">Yes</option><option value="No">No</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm text-[#B9C7BC] mb-1">Have you ever been convicted of a felony? *</label>
+                <select name="felonyConviction" required value={form.felonyConviction} onChange={onChange} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white">
+                  <option value="">Select one</option><option value="Yes">Yes</option><option value="No">No</option>
+                </select>
+                {form.felonyConviction === "Yes" && (
+                  <textarea name="felonyExplanation" value={form.felonyExplanation} onChange={onChange} placeholder="If yes, please explain" rows={2} className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 mt-2 text-white" />
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm text-[#B9C7BC] mb-1">How soon can you start if selected? *</label>
+                <input name="startAvailability" required value={form.startAvailability} onChange={onChange} placeholder="e.g. 2 weeks, immediately" className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-3 py-2 text-white" />
+              </div>
+
+              <div className="border-t border-[#2A5544] pt-4 space-y-3">
+                <p className="text-sm text-[#B9C7BC] uppercase tracking-widest">Government-issued ID *</p>
                 <div>
-                  <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">Photo of you holding your ID *</label>
-                  <input type="file" accept="image/*" required onChange={(e) => setSelfie(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
-                  <p className="text-xs text-[#8FA396] mt-1">Make sure your face and ID are clearly visible.</p>
+                  <label className="block text-sm text-[#B9C7BC] mb-1">ID Front *</label>
+                  <input type="file" accept="image/*" required onChange={(e) => setIdFront(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
                 </div>
-              )}
-              {uploadErr && <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded px-4 py-2">{uploadErr}</p>}
-              <button type="submit" disabled={uploading} className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 transition">{uploading ? "Submitting…" : "Continue to Application Form"}</button>
+                <div>
+                  <label className="block text-sm text-[#B9C7BC] mb-1">ID Back *</label>
+                  <input type="file" accept="image/*" required onChange={(e) => setIdBack(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+                </div>
+                {settings.requireSelfie && (
+                  <div>
+                    <label className="block text-sm text-[#B9C7BC] mb-1">Photo of you holding your ID *</label>
+                    <input type="file" accept="image/*" required onChange={(e) => setSelfie(e.target.files[0])} className="w-full text-sm text-[#D6DFD6] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-[#E8DCC8] file:text-black file:font-bold file:uppercase file:tracking-widest file:text-xs hover:file:bg-white cursor-pointer" />
+                  </div>
+                )}
+              </div>
+
+              <label className="flex items-start gap-3 bg-[#1C4739] border border-[#2A5544] rounded p-4 cursor-pointer">
+                <input type="checkbox" checked={form.confirmed} onChange={(e) => setForm({ ...form, confirmed: e.target.checked })} className="mt-1 w-4 h-4 accent-[#E8DCC8]" />
+                <span className="text-sm text-[#D6DFD6] leading-relaxed">
+                  I confirm that the information I have provided is true and complete.
+                  Your information is used only to respond to your inquiry, process your application, or manage your tenancy with Propzento. It is not sold.
+                </span>
+              </label>
+
+              {err && <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded px-4 py-2">{err}</p>}
+
+              <button type="submit" disabled={submitting} className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 transition">
+                {submitting ? "Submitting…" : "Submit Application"}
+              </button>
             </form>
           </>
         )}

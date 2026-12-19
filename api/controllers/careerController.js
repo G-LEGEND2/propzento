@@ -1,36 +1,31 @@
 import { CareerSettings, CareerApplication, CareerWaitlist } from "../models/careerModel.js";
 import { errorHandler } from "../utils/error.js";
-import { sendCareerSubmissionNotice } from "../utils/sendCareerEmail.js";
+import { sendCareerSubmissionNotice, sendCareerApplicantConfirmation } from "../utils/sendCareerEmail.js";
 
-// PUBLIC
 export const getCareerSettings = async (req, res, next) => {
   try {
     let settings = await CareerSettings.findOne();
     if (!settings) settings = await CareerSettings.create({});
     res.status(200).json({
       isOpen: settings.isOpen,
-      formUrl: settings.formUrl,
       requireSelfie: settings.requireSelfie,
       writeups: settings.writeups,
     });
   } catch (err) { next(err); }
 };
 
-// ADMIN — settings
 export const updateCareerSettings = async (req, res, next) => {
   try {
-    const { isOpen, formUrl, requireSelfie } = req.body;
+    const { isOpen, requireSelfie } = req.body;
     let settings = await CareerSettings.findOne();
     if (!settings) settings = await CareerSettings.create({});
     if (typeof isOpen === "boolean") settings.isOpen = isOpen;
-    if (typeof formUrl === "string") settings.formUrl = formUrl;
     if (typeof requireSelfie === "boolean") settings.requireSelfie = requireSelfie;
     await settings.save();
     res.status(200).json(settings);
   } catch (err) { next(err); }
 };
 
-// ADMIN — writeups
 export const addWriteup = async (req, res, next) => {
   try {
     const { topic, note } = req.body;
@@ -67,9 +62,34 @@ export const deleteWriteup = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-// PUBLIC — apply
 export const createCareerApplication = async (req, res, next) => {
   try {
+    const {
+      firstName, middleName, lastName, roleApplyingFor, address,
+      dateOfBirth, currentEmployment, phone, email,
+      criminalRecord, criminalRecordExplanation,
+      workPermissionUS, felonyConviction, felonyExplanation,
+      startAvailability, confirmed,
+    } = req.body;
+
+    if (!firstName || !lastName) return next(errorHandler(400, "First and last name required"));
+    if (!roleApplyingFor) return next(errorHandler(400, "Role applying for is required"));
+    if (!address) return next(errorHandler(400, "Address is required"));
+    if (!dateOfBirth) return next(errorHandler(400, "Date of birth is required"));
+    if (!currentEmployment) return next(errorHandler(400, "Current employment is required"));
+    if (!phone) return next(errorHandler(400, "Phone number is required"));
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return next(errorHandler(400, "Valid email is required"));
+    if (!["Yes", "No"].includes(criminalRecord))
+      return next(errorHandler(400, "Criminal record answer required"));
+    if (!["Yes", "No"].includes(workPermissionUS))
+      return next(errorHandler(400, "Work permission answer required"));
+    if (!["Yes", "No"].includes(felonyConviction))
+      return next(errorHandler(400, "Felony question answer required"));
+    if (!startAvailability) return next(errorHandler(400, "Start availability is required"));
+    if (confirmed !== "true" && confirmed !== true)
+      return next(errorHandler(400, "You must confirm the information is true"));
+
     const settings = await CareerSettings.findOne();
     if (!settings || !settings.isOpen) return next(errorHandler(400, "Career applications are closed"));
     if (!req.files?.idFront?.[0] || !req.files?.idBack?.[0])
@@ -78,13 +98,35 @@ export const createCareerApplication = async (req, res, next) => {
       return next(errorHandler(400, "Selfie holding ID is required"));
 
     const app = await CareerApplication.create({
+      firstName: firstName.trim(),
+      middleName: (middleName || "").trim(),
+      lastName: lastName.trim(),
+      roleApplyingFor: roleApplyingFor.trim(),
+      address: address.trim(),
+      dateOfBirth,
+      currentEmployment: currentEmployment.trim(),
+      phone: phone.trim(),
+      email: email.toLowerCase().trim(),
+      criminalRecord,
+      criminalRecordExplanation: (criminalRecordExplanation || "").trim(),
+      workPermissionUS,
+      felonyConviction,
+      felonyExplanation: (felonyExplanation || "").trim(),
+      startAvailability: startAvailability.trim(),
+      confirmed: true,
       idFrontPath: `/uploads/careers/${req.files.idFront[0].filename}`,
       idBackPath: `/uploads/careers/${req.files.idBack[0].filename}`,
       selfiePath: req.files?.selfie?.[0] ? `/uploads/careers/${req.files.selfie[0].filename}` : "",
     });
 
-    sendCareerSubmissionNotice(app).catch((e) => console.error("Career email error:", e.message));
-    res.status(201).json({ success: true, applicationId: app._id, message: "ID submitted successfully" });
+    sendCareerApplicantConfirmation(app.email).catch((e) =>
+      console.error("Applicant email error:", e.message)
+    );
+    sendCareerSubmissionNotice(app).catch((e) =>
+      console.error("Admin career email error:", e.message)
+    );
+
+    res.status(201).json({ success: true, applicationId: app._id, message: "Application submitted" });
   } catch (err) { next(err); }
 };
 

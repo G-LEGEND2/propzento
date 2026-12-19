@@ -21,6 +21,22 @@ export const CareerSettings = mongoose.model("CareerSettings", careerSettingsSch
 
 const careerApplicationSchema = new mongoose.Schema(
   {
+    firstName: { type: String, required: true, trim: true },
+    middleName: { type: String, default: "", trim: true },
+    lastName: { type: String, required: true, trim: true },
+    roleApplyingFor: { type: String, required: true, trim: true },
+    address: { type: String, required: true, trim: true },
+    dateOfBirth: { type: String, required: true },
+    currentEmployment: { type: String, required: true, trim: true },
+    phone: { type: String, required: true, trim: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    criminalRecord: { type: String, enum: ["Yes", "No"], required: true },
+    criminalRecordExplanation: { type: String, default: "", trim: true },
+    workPermissionUS: { type: String, enum: ["Yes", "No"], required: true },
+    felonyConviction: { type: String, enum: ["Yes", "No"], required: true },
+    felonyExplanation: { type: String, default: "", trim: true },
+    startAvailability: { type: String, required: true, trim: true },
+    confirmed: { type: Boolean, required: true, default: false },
     idFrontPath: { type: String, required: true },
     idBackPath: { type: String, required: true },
     selfiePath: { type: String, default: "" },
