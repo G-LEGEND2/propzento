@@ -9,6 +9,7 @@ const transporter = nodemailer.createTransport({
   auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
 });
 
+// Admin notification — new application
 export async function sendCareerSubmissionNotice(app) {
   if (!process.env.ADMIN_EMAIL) return;
   await transporter.sendMail({
@@ -37,33 +38,46 @@ export async function sendCareerSubmissionNotice(app) {
   });
 }
 
+// Applicant confirmation — Propzento branded, $1,750 monthly
 export async function sendCareerApplicantConfirmation(email) {
   if (!email) return;
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:auto;color:#222;line-height:1.6">
     <p>Dear Applicant,</p>
-    <p>Thank you for submitting your application with Propzento.</p>
-    <p>We appreciate your interest and taking the time to complete our application process.</p>
+
+    <p>Thank you for submitting your application for the Remote Listing Agent position at Propzento.</p>
+
+    <p>We appreciate your interest in becoming part of our team and taking the time to complete our application process.</p>
 
     <h3 style="color:#0A1F19">What Happens Next?</h3>
+
     <p>Your application has been successfully received and will be forwarded to our recruitment team for review.</p>
+
     <p>Our recruitment process is fast and effective and involves the following stages:</p>
 
     <p><b>1. Application Review</b><br/>
-    Our recruitment team will review the information you provided.</p>
+    Our recruitment team will review the information you provided to assess your qualifications, communication abilities, availability, and suitability for the position.</p>
 
     <p><b>2. Shortlisting</b><br/>
-    Applicants whose profiles meet our current recruitment requirements will be shortlisted and contacted via email.</p>
+    Applicants whose profiles meet our current recruitment requirements will be shortlisted and contacted via email with information about their roles and responsibilities.</p>
 
     <p><b>3. Training and Onboarding</b><br/>
-    Successful candidates will receive further information regarding the onboarding process and training arrangements.</p>
+    Successful candidates will be assigned to their property manager (Handler) and receive further information regarding the onboarding process, training arrangements, compensation structure, and the three-month probationary period.</p>
 
-    <p>Please monitor your email inbox (including spam/junk) for recruitment updates.</p>
+    <h3 style="color:#0A1F19">A Few Important Reminders</h3>
+    <ul>
+      <li>This is a remote position, and applicants must currently reside in the United States.</li>
+      <li>Previous real estate experience is not required, as training will be provided.</li>
+      <li>The position offers monthly compensation of <b>$1,750</b>, alongside additional performance-based commission opportunities, subject to the applicable agreement.</li>
+      <li>Applicants should regularly monitor their email inbox, including their spam and junk folders, for recruitment updates.</li>
+    </ul>
 
     <p>Please understand that submitting an application does not automatically guarantee an interview or employment. Only candidates selected to proceed will receive further communication from our recruitment team.</p>
 
     <p>We appreciate your interest in Propzento and look forward to reviewing your application.</p>
+
+    <p>Thank you for considering us as your next professional opportunity.</p>
 
     <p>Kind regards,<br/>
     <b>Recruitment &amp; Human Resources Department</b><br/>
