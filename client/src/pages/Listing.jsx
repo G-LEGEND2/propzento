@@ -151,6 +151,7 @@ export default function Listing() {
               </a>
 
               <Link to={`/self-viewing/terms/${listing._id}`} className="w-full flex items-center justify-between bg-transparent border border-[#E8DCC8] text-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-black px-6 py-4 rounded transition-all duration-300 mt-2"><span className="font-bold text-sm tracking-widest uppercase">Submit Self-View</span><FaCheckCircle /></Link>
+              <Link to={`/rental-application/${listing._id}`} className="w-full flex items-center justify-between bg-transparent border border-[#E8DCC8] text-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-black px-6 py-4 rounded transition-all duration-300 mt-2"><span className="font-bold text-sm tracking-widest uppercase">Rental Application</span><FaCheckCircle /></Link>
 
               {listing.videoUrl && (
                 <a href={listing.videoUrl} target="_blank" rel="noreferrer" className="w-full flex items-center justify-between bg-transparent border border-[#2A5544] text-[#B9C7BC] hover:text-white hover:border-white px-6 py-4 rounded transition-all duration-300 mt-2">

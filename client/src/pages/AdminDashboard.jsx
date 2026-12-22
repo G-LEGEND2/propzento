@@ -112,6 +112,12 @@ export default function AdminDashboard() {
             Career
           </Link>
           <Link
+            to="/admin/rentals"
+            className="bg-[#1C4739] border border-[#E8DCC8] text-[#E8DCC8] px-4 py-2 rounded hover:bg-[#E8DCC8] hover:text-black transition"
+          >
+            Rentals
+          </Link>
+          <Link
             to="/admin/new"
             className="bg-[#E8DCC8] text-black px-4 py-2 rounded hover:bg-[#5e1c25]"
           >

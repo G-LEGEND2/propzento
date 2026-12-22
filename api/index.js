@@ -8,6 +8,7 @@ import listingRouter from "./routes/listingRoute.js";
 import uploadRouter from "./routes/uploadRoute.js";
 import viewingRouter from "./routes/viewingRoute.js";
 import careerRouter from "./routes/careerRoute.js";
+import rentalRouter from "./routes/rentalRoute.js";
 
 dotenv.config();
 
@@ -22,7 +23,6 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
-// Serve uploaded images
 app.use("/uploads", express.static(path.join(__dirname, "api/uploads")));
 
 app.use((req, res, next) => {
@@ -40,6 +40,7 @@ app.use("/api/listing", listingRouter);
 app.use("/api/upload", uploadRouter);
 app.use("/api/viewing", viewingRouter);
 app.use("/api/career", careerRouter);
+app.use("/api/rental", rentalRouter);
 
 app.use(express.static(path.join(__dirname, "/client/dist")));
 
@@ -53,4 +54,4 @@ app.use((err, req, res, next) => {
   return res.status(statusCode).json({ success: false, statusCode, message });
 });
 
-app.listen(process.env.PORT || 3003, () => console.log("Server running on port " + (process.env.PORT || 3003) + ""));
+app.listen(process.env.PORT || 3003, () => console.log("Server running on port " + (process.env.PORT || 3003)));
