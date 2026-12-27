@@ -15,15 +15,18 @@ export default function SelfViewingTerms() {
     <div className="max-w-4xl mx-auto px-4 pt-32 pb-16 text-white">
       <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-6 md:p-10">
         <p className="text-[#E8DCC8] text-xs tracking-[0.25em] uppercase mb-2">Private Property Viewing</p>
-        <h1 className="text-3xl md:text-4xl font-serif mb-2">View Your Prospective New Home at Your Convenience</h1>
+        <h1 className="text-3xl md:text-4xl font-serif mb-2">
+          View Your Prospective New Home at Your Convenience
+        </h1>
         <p className="text-[#B9C7BC] mb-8">{listing ? listing.title : "Loading property…"}</p>
 
-        <div className="space-y-6 text-[#D6DFD6] font-light leading-relaxed">
+        <div className="space-y-6 text-[#D6DFD6]">
           <div>
             <h2 className="text-xl font-serif text-white mb-2">Private Self-Guided Apartment Viewing</h2>
             <p>We understand that choosing a home is an important decision. That is why we offer prospective tenants the flexibility to schedule a private viewing and independently inspect the apartment at a convenient, approved time.</p>
             <p className="mt-3">Our secure self-viewing arrangement allows you to experience the property firsthand without waiting for an in-person appointment with a property representative.</p>
           </div>
+
           <div>
             <h3 className="text-lg font-serif text-white mb-2">Why choose our self-guided viewing service?</h3>
             <ul className="list-disc pl-6 space-y-1">
@@ -34,6 +37,7 @@ export default function SelfViewingTerms() {
               <li>Dedicated assistance before and after your appointment.</li>
             </ul>
           </div>
+
           <div>
             <h3 className="text-lg font-serif text-white mb-2">How it works</h3>
             <ol className="list-decimal pl-6 space-y-2">
@@ -44,12 +48,6 @@ export default function SelfViewingTerms() {
               <li><b>Decide whether to proceed</b> — Let our management team know whether you wish to continue with the rental process.</li>
             </ol>
           </div>
-          <div>
-            <h3 className="text-lg font-serif text-white mb-2">Property protection and refundable security deposit</h3>
-            <p>To protect the apartment, its fixtures, appliances, furnishings (where applicable), and other property belongings during private inspections, a refundable viewing security deposit may be required where permitted by applicable law.</p>
-            <p className="mt-3">This measure is intended to encourage responsible use of the property and provide protection against documented loss or damage caused during the inspection.</p>
-            <p className="mt-3">The viewing security deposit is separate from the rental security deposit and monthly rent. It will be handled according to the written terms provided before payment. If the inspection is completed without damage or missing property, the eligible amount will be refunded within the stated timeframe.</p>
-          </div>
         </div>
 
         <label className="flex items-start gap-3 mt-10 bg-[#1C4739] border border-[#2A5544] rounded p-4 cursor-pointer">
@@ -58,7 +56,7 @@ export default function SelfViewingTerms() {
         </label>
 
         <div className="flex gap-3 mt-8">
-          <Link to={`/listing/${id}`} className="px-5 py-3 border border-[#2A5544] rounded text-[#D6DFD6] hover:border-white hover:text-white transition">Back</Link>
+          <Link to={`/listing/${id}`} className="px-5 py-3 border border-[#2A5544] rounded text-[#B9C7BC] hover:border-white hover:text-white transition">Back</Link>
           <button disabled={!agree} onClick={() => navigate(`/self-viewing/schedule/${id}`)} className="flex-1 bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded disabled:opacity-40 disabled:cursor-not-allowed transition">Continue</button>
         </div>
       </div>
