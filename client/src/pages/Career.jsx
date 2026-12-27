@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 export default function Career() {
   const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [proceeded, setProceeded] = useState(false);
 
   const [waitEmail, setWaitEmail] = useState("");
@@ -25,8 +26,29 @@ export default function Career() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    fetch("/api/career/settings").then((r) => r.json()).then(setSettings).catch(() => {});
-    setLoading(false);
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(false);
+
+    const load = async () => {
+      try {
+        const res = await fetch("/api/career/settings");
+        if (!res.ok) throw new Error("Failed");
+        const data = await res.json();
+        if (!cancelled) {
+          setSettings(data);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setLoadError(true);
+          setLoading(false);
+        }
+      }
+    };
+
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -70,12 +92,32 @@ export default function Career() {
     setSubmitting(false);
   };
 
-  if (loading) return <p className="p-8 text-[#8FA396] pt-32">Loading…</p>;
-  if (!settings) return <p className="p-8 text-red-400 pt-32">Could not load career status.</p>;
+  if (loading) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 text-white">
+        <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-8 text-center">
+          <p className="text-[#8FA396]">Loading career information…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError || !settings) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 text-white">
+        <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-8 text-center">
+          <p className="text-[#B9C7BC] mb-4">Could not load career information right now.</p>
+          <button onClick={() => window.location.reload()}
+            className="bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm px-6 py-2 rounded">
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const hasWriteups = Array.isArray(settings.writeups) && settings.writeups.length > 0;
 
-  // Stage 0 — Write-ups
   if (hasWriteups && !proceeded) {
     return (
       <div className="max-w-4xl mx-auto px-4 pt-32 pb-16 text-white">
@@ -101,7 +143,6 @@ export default function Career() {
     );
   }
 
-  // Done
   if (done) {
     return (
       <div className="max-w-2xl mx-auto px-4 pt-32 pb-16 text-white">
@@ -118,7 +159,6 @@ export default function Career() {
     );
   }
 
-  // Stage 2 — Open / Closed
   return (
     <div className="max-w-3xl mx-auto px-4 pt-32 pb-16 text-white">
       <div className="bg-[#163B30] border border-[#2A5544] rounded-lg shadow-xl p-6 md:p-10">
@@ -135,8 +175,7 @@ export default function Career() {
             <form onSubmit={submitWaitlist} className="space-y-4">
               <div>
                 <label className="block text-sm text-[#B9C7BC] uppercase tracking-widest mb-2">Your email address</label>
-                <input type="email" required value={waitEmail} onChange={(e) => setWaitEmail(e.target.value)} placeholder="you@example.com"
-                  className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-4 py-3 text-white focus:outline-none focus:border-[#E8DCC8]" />
+                <input type="email" required value={waitEmail} onChange={(e) => setWaitEmail(e.target.value)} placeholder="you@example.com" className="w-full bg-[#1C4739] border border-[#2A5544] rounded px-4 py-3 text-white focus:outline-none focus:border-[#E8DCC8]" />
               </div>
               <button type="submit" className="w-full bg-[#E8DCC8] hover:bg-white text-black font-bold uppercase tracking-widest text-sm py-3 rounded transition">Notify Me</button>
               {waitMsg && <p className="text-sm text-[#D6DFD6] bg-[#1C4739] border border-[#2A5544] rounded px-4 py-2">{waitMsg}</p>}

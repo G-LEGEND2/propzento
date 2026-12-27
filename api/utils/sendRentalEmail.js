@@ -44,3 +44,38 @@ export async function sendRentalAdminNotice(app) {
     `,
   });
 }
+
+export async function sendRentalApplicantConfirmation(applicant, app) {
+  if (!applicant?.email) return;
+  await transporter.sendMail({
+    from: `"${process.env.MAIL_FROM_NAME || "Propzento"}" <${process.env.SMTP_USER}>`,
+    to: applicant.email,
+    replyTo: process.env.ADMIN_EMAIL || process.env.SMTP_USER,
+    subject: `Rental application received – ${app.bookingRef}`,
+    html: `
+      <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:auto;color:#222;line-height:1.6">
+        <h2 style="color:#0A1F19">Rental Application Received</h2>
+        <p>Dear ${applicant.firstName} ${applicant.lastName},</p>
+
+        <p>Thank you for submitting your rental application for <b>${app.listingTitle}</b> through Propzento.</p>
+
+        <p><b>Reference Number:</b> ${app.bookingRef}</p>
+        <p><b>Property Address:</b> ${applicant.propertyAddress}</p>
+        <p><b>Desired Move-In Date:</b> ${applicant.moveInDate}</p>
+        <p><b>Desired Move-Out Date:</b> ${applicant.moveOutDate}</p>
+
+        <h3 style="color:#0A1F19">What Happens Next?</h3>
+        <p>Our property management team will review your application and the documents you submitted.</p>
+        <p>If your application meets our current rental requirements, a representative will contact you by email or phone with the next steps regarding approval, lease signing, and move-in arrangements.</p>
+
+        <p><b>Please note:</b> Submitting an application does not guarantee approval. Only selected applicants will be contacted for further processing.</p>
+
+        <p>If you have any questions, feel free to reply to this email.</p>
+
+        <p>Kind regards,<br/>
+        <b>Property Management Team</b><br/>
+        Propzento</p>
+      </div>
+    `,
+  });
+}

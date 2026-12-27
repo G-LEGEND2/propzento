@@ -1,7 +1,7 @@
 import RentalApplication from "../models/rentalModel.js";
 import Listing from "../models/listingModel.js";
 import { errorHandler } from "../utils/error.js";
-import { sendRentalAdminNotice } from "../utils/sendRentalEmail.js";
+import { sendRentalAdminNotice, sendRentalApplicantConfirmation } from "../utils/sendRentalEmail.js";
 
 const makeRef = () =>
   "PZ-RA-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
@@ -13,12 +13,10 @@ const buildApplicant = (p, body, files) => ({
   dob: body[`${p}Dob`],
   email: body[`${p}Email`].toLowerCase().trim(),
   phone: body[`${p}Phone`].trim(),
-
   currentAddress: body[`${p}CurrentAddress`].trim(),
   propertyAddress: body[`${p}PropertyAddress`].trim(),
   moveInDate: body[`${p}MoveInDate`],
   moveOutDate: body[`${p}MoveOutDate`],
-
   employed: body[`${p}Employed`],
   employerName: body[`${p}EmployerName`].trim(),
   occupation: body[`${p}Occupation`].trim(),
@@ -26,12 +24,10 @@ const buildApplicant = (p, body, files) => ({
   annualGrossIncome: String(body[`${p}AnnualGrossIncome`]).trim(),
   proofOfIncomePath: files[`${p}ProofOfIncome`]?.[0]
     ? `/uploads/rentals/${files[`${p}ProofOfIncome`][0].filename}` : "",
-
   dlFront: `/uploads/rentals/${files[`${p}DlFront`][0].filename}`,
   dlBack: `/uploads/rentals/${files[`${p}DlBack`][0].filename}`,
   ssnFront: `/uploads/rentals/${files[`${p}SsnFront`][0].filename}`,
   ssnBack: `/uploads/rentals/${files[`${p}SsnBack`][0].filename}`,
-
   hasPets: body[`${p}HasPets`],
   howManyPets: body[`${p}HasPets`] === "Yes" ? (body[`${p}HowManyPets`] || "").trim() : "",
   smokes: body[`${p}Smokes`],
@@ -46,7 +42,6 @@ const validateApplicant = (p, body, files, next) => {
   if (!body[`${p}Email`] || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body[`${p}Email`]))
     return next(errorHandler(400, `${p} – valid email required`));
   if (!body[`${p}Phone`]) return next(errorHandler(400, `${p} – phone required`));
-
   if (!body[`${p}CurrentAddress`]) return next(errorHandler(400, `${p} – current address required`));
   if (!body[`${p}PropertyAddress`]) return next(errorHandler(400, `${p} – property address required`));
   if (!body[`${p}MoveInDate`]) return next(errorHandler(400, `${p} – move-in date required`));
@@ -62,14 +57,12 @@ const validateApplicant = (p, body, files, next) => {
   if (!body[`${p}EmployerName`] || !body[`${p}Occupation`] ||
       !body[`${p}MonthlyIncome`] || !body[`${p}AnnualGrossIncome`])
     return next(errorHandler(400, `${p} – missing employment fields`));
-
   if (!["Yes", "No"].includes(body[`${p}HasPets`]))
     return next(errorHandler(400, `${p} – pets answer required`));
   if (!["Yes", "No", "Occasionally"].includes(body[`${p}Smokes`]))
     return next(errorHandler(400, `${p} – smoking answer required`));
   if (!["Bank Payment", "Chime Pay", "Other"].includes(body[`${p}RentPaymentMethod`]))
     return next(errorHandler(400, `${p} – rent payment method required`));
-
   return true;
 };
 
@@ -85,14 +78,10 @@ export const createRentalApplication = async (req, res, next) => {
     const prefixList = [];
     for (let i = 1; i <= 7; i++) {
       const p = `a${i}`;
-      if (body[`${p}FirstName`] || files?.[`${p}DlFront`]?.[0]) {
-        prefixList.push(p);
-      }
+      if (body[`${p}FirstName`] || files?.[`${p}DlFront`]?.[0]) prefixList.push(p);
     }
-    if (prefixList.length === 0)
-      return next(errorHandler(400, "At least one applicant is required"));
-    if (prefixList.length > 7)
-      return next(errorHandler(400, "Maximum 7 applicants allowed"));
+    if (prefixList.length === 0) return next(errorHandler(400, "At least one applicant is required"));
+    if (prefixList.length > 7) return next(errorHandler(400, "Maximum 7 applicants allowed"));
 
     for (const p of prefixList) {
       const ok = validateApplicant(p, body, files, next);
@@ -112,7 +101,16 @@ export const createRentalApplication = async (req, res, next) => {
       certified: true,
     });
 
-    sendRentalAdminNotice(app).catch((e) => console.error("Rental admin email error:", e.message));
+    sendRentalAdminNotice(app).catch((e) =>
+      console.error("Rental admin email error:", e.message)
+    );
+
+    applicants.forEach((applicant) => {
+      sendRentalApplicantConfirmation(applicant, app).catch((e) =>
+        console.error(`Rental applicant email error (${applicant.email}):`, e.message)
+      );
+    });
+
     res.status(201).json({ success: true, bookingRef: app.bookingRef });
   } catch (err) { next(err); }
 };
